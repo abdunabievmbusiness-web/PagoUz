@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Pago Uz — Seamless payments for modern merchants</title>
+  <meta name="description" content="Pago Uz is a fintech platform that simplifies payments, reduces support tickets, and boosts conversion for merchants." />
+  <style>
+    :root {
+      --bg: #0f1216;
+      --card: #141922;
+      --text: #e7eef7;
+      --muted: #a9b4c9;
+      --brand: #2ee6a6;
+      --brand-ink: #0b3b2e;
+      --accent: #5ab0ff;
+      --danger: #ff6d7f;
+      --shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .light {
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0d1220;
+      --muted: #5b667a;
+      --brand: #12d59a;
+      --brand-ink: #063428;
+      --accent: #2563eb;
+      --danger: #e11d48;
+      --shadow: 0 10px 20px rgba(17,24,39,0.10);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; }
+    body {
+      margin: 0;
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1200px 600px at 20% -10%, rgba(94,234,212,0.15), transparent 60%), var(--bg);
+      line-height: 1.6;
+    }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1160px; margin: 0 auto; padding: 0 20px; }
+    .nav {
+      position: sticky; top: 0; z-index: 50;
+      backdrop-filter: saturate(120%) blur(8px);
+      background: linear-gradient(to bottom, rgba(0,0,0,0.25), transparent);
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .nav-inner { display: flex; align-items: center; justify-content: space-between; padding: 14px 0; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; letter-spacing: 0.2px; }
+    .logo {
+      width: 28px; height: 28px; border-radius: 6px;
+      background: conic-gradient(from 220deg, var(--brand), var(--accent), var(--brand));
+      box-shadow: 0 4px 12px rgba(94,234,212,0.35);
+    }
+    .nav-links { display: none; gap: 24px; font-weight: 600; color: var(--muted); }
+    .nav-cta { display: none; gap: 10px; }
+    .btn {
+      display: inline-flex; align-items: center; gap: 10px;
+      padding: 10px 14px; border-radius: 10px; font-weight: 700; border: 1px solid transparent;
+    }
+    .btn-primary { background: var(--brand); color: var(--brand-ink); box-shadow: var(--shadow); }
+    .btn-outline { border-color: rgba(255,255,255,0.12); color: var(--text); }
+    .btn-ghost { color: var(--muted); }
+    .theme-toggle { border: 1px solid rgba(255,255,255,0.15); padding: 8px 10px; border-radius: 10px; background: transparent; color: var(--muted); }
+    .menu-btn { display: inline-flex; align-items: center; justify-content: center; padding: 8px 10px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.15); background: transparent; color: var(--muted); }
+    .mobile-menu {
+      position: fixed; inset: 64px 16px auto 16px;
+      background: var(--card); border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 16px; display: none; box-shadow: var(--shadow);
+    }
+    .mobile-menu a { display: block; padding: 12px; border-radius: 10px; color: var(--muted); }
+    .mobile-menu a:hover { background: rgba(255,255,255,0.06); color: var(--text); }
+
+    /* Hero */
+    .hero { padding: 76px 0 40px; }
+    .hero-grid { display: grid; grid-template-columns: 1fr; gap: 24px; align-items: center; }
+    .headline {
+      font-size: 36px; line-height: 1.15; font-weight: 900;
+      letter-spacing: -0.5px;
+    }
+    .subhead { color: var(--muted); font-size: 16px; }
+    .hero-cta { display: flex; gap: 10px; margin-top: 18px; flex-wrap: wrap; }
+    .hero-card {
+      background: linear-gradient(180deg, rgba(94,234,212,0.09), rgba(94,234,212,0.02) 60%), var(--card);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px; padding: 16px; box-shadow: var(--shadow);
+    }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+    .stat { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 12px; padding: 14px; }
+    .stat b { display: block; font-size: 20px; }
+
+    /* Sections */
+    .section { padding: 40px 0; }
+    .section h2 { font-size: 26px; margin: 0 0 10px; }
+    .section p { color: var(--muted); margin: 0 0 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; box-shadow: var(--shadow); }
+    .card h3 { margin: 0 0 8px; font-size: 18px; }
+    .card p { margin: 0; color: var(--muted); }
+    .how-steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .step { background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+    .step b { display: block; margin-bottom: 6px; }
+
+    /* Pricing */
+    .pricing { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .price { padding: 18px; border-radius: 16px; background: var(--card); border: 1px solid rgba(255,255,255,0.08); box-shadow: var(--shadow); }
+    .price h3 { margin: 0 0 8px; }
+    .price .value { font-size: 28px; font-weight: 900; letter-spacing: -0.5px; }
+    .price ul { list-style: none; padding: 0; margin: 12px 0 0; }
+    .price li { margin: 8px 0; color: var(--muted); }
+    .popular { outline: 2px solid var(--brand); }
+
+    /* Testimonials */
+    .quotes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    .quote { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; }
+    .quote b { display: block; margin-top: 10px; color: var(--muted); }
+
+    /* FAQ / Compliance */
+    .faq { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    details { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+    summary { cursor: pointer; font-weight: 700; }
+    details p { margin-top: 10px; color: var(--muted); }
+
+    /* CTA */
+    .cta {
+      background: linear-gradient(180deg, rgba(94,234,212,0.09), rgba(94,234,212,0.02) 60%), var(--card);
+      border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 20px; box-shadow: var(--shadow);
+      display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+
+    /* Footer */
+    .footer { padding: 26px 0; border-top: 1px solid rgba(255,255,255,0.08); color: var(--muted); }
+    .footer-grid { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 16px; }
+    .tiny { font-size: 12px; color: var(--muted); }
+
+    /* Responsive */
+    @media (min-width: 900px) {
+      .nav-links, .nav-cta { display: flex; }
+      .menu-btn { display: none; }
+      .hero-grid { grid-template-columns: 1.2fr 0.8fr; }
+    }
+    @media (max-width: 899px) {
+      .stat-grid { grid-template-columns: repeat(2, 1fr); }
+      .grid-3 { grid-template-columns: 1fr; }
+      .how-steps { grid-template-columns: 1fr 1fr; }
+      .pricing { grid-template-columns: 1fr; }
+      .quotes { grid-template-columns: 1fr; }
+      .faq { grid-template-columns: 1fr; }
+      .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body class="light">
+  <header class="nav">
+    <div class="container nav-inner">
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <span>Pago Uz</span>
+      </div>
+      <nav class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#how">How it works</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">Compliance</a>
+      </nav>
+      <div class="nav-cta">
+        <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">Light/Dark</button>
+        <a class="btn btn-outline" href="#contact">Login</a>
+        <a class="btn btn-primary" href="#contact">Get started</a>
+      </div>
+      <button class="menu-btn" id="menuBtn" aria-label="Open menu">Menu</button>
+    </div>
+    <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+      <a href="#features">Features</a>
+      <a href="#how">How it works</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#faq">Compliance</a>
+      <a href="#contact">Get started</a>
+      <button class="theme-toggle" id="themeToggleMobile" aria-label="Toggle theme">Light/Dark</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <h1 class="headline">Payments that convert. Support that doesn’t break.</h1>
+          <p class="subhead">
+            Pago Uz helps merchants accept local and cross‑border payments, cut support tickets, and grow revenue with a single, secure API.
+          </p>
+          <div class="hero-cta">
+            <a class="btn btn-primary" href="#contact">Start free</a>
+            <a class="btn btn-outline" href="#pricing">See pricing</a>
+            <a class="btn btn-ghost" href="#how">Watch demo</a>
+          </div>
+          <div class="hero-card" style="margin-top:16px">
+            <div class="stat-grid">
+              <div class="stat"><b>+18%</b><span>Checkout conversion</span></div>
+              <div class="stat"><b>−35%</b><span>Support volume</span></div>
+              <div class="stat"><b>4 days</b><span>Avg go‑live time</span></div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-card">
+          <h3 style="margin:0 0 8px">Unified payment console</h3>
+          <p class="tiny">Real‑time metrics, dispute management, and reconciliation in one place.</p>
+          <div style="margin-top:12px; display:grid; grid-template-columns: 1fr 1fr; gap:10px">
+            <div class="step"><b>Live revenue</b><span class="tiny">Today: €12,420</span></div>
+            <div class="step"><b>Auth rate</b><span class="tiny">97.3%</span></div>
+            <div class="step"><b>Chargebacks</b><span class="tiny">0.12%</span></div>
+            <div class="step"><b>Refund SLA</b><span class="tiny">T+1 day</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="features" class="section">
+      <div class="container">
+        <h2>Core features for modern merchants</h2>
+        <p>Everything you need from first payment to scale—without the integration headaches.</p>
+        <div class="grid-3">
+          <div class="card">
+            <h3>Local payment rails</h3>
+            <p>Accept cards, wallets, and bank transfers with smart routing for higher authorization rates.</p>
+          </div>
+          <div class="card">
+            <h3>Fraud and risk</h3>
+            <p>Device fingerprinting, velocity checks, and machine‑learning risk scoring with tunable rules.</p>
+          </div>
+          <div class="card">
+            <h3>Support deflection</h3>
+            <p>Self‑serve refund links, status pages, and proactive notifications to reduce tickets.</p>
+          </div>
+          <div class="card">
+            <h3>Subscriptions</h3>
+            <p>Flexible billing windows, dunning, and proration—plus churn insights you can act on.</p>
+          </div>
+          <div class="card">
+            <h3>Reconciliation</h3>
+            <p>Automated payouts, ledger exports, and daily statements across all channels.</p>
+          </div>
+          <div class="card">
+            <h3>Analytics</h3>
+            <p>Cohort tracking, funnel drop‑offs, and real‑time alerts for anomalies.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="how" class="section">
+      <div class="container">
+        <h2>How it works</h2>
+        <p>Go live fast with a single API and a merchant dashboard built for clarity.</p>
+        <div class="how-steps">
+          <div class="step"><b>1. Connect</b><span>Create API keys and set webhooks.</span></div>
+          <div class="step"><b>2. Configure</b><span>Enable methods, currencies, and risk rules.</span></div>
+          <div class="step"><b>3. Test</b><span>Use sandbox data and simulate edge cases.</span></div>
+          <div class="step"><b>4. Launch</b><span>Switch to live and monitor conversion.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pricing" class="section">
+      <div class="container">
+        <h2>Transparent pricing</h2>
+        <p>Pay as you grow. No lock‑ins, no hidden fees.</p>
+        <div class="pricing">
+          <div class="price">
+            <h3>Starter</h3>
+            <div class="value">€0/mo</div>
+            <ul>
+              <li>2.9% + €0.25 per card</li>
+              <li>Wallets and bank transfers</li>
+              <li>Basic risk tools</li>
+              <li>Email support</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-outline" href="#contact">Choose Starter</a></div>
+          </div>
+          <div class="price popular">
+            <h3>Growth</h3>
+            <div class="value">€99/mo</div>
+            <ul>
+              <li>2.5% + €0.20 per card</li>
+              <li>Smart routing</li>
+              <li>Advanced risk & chargeback suite</li>
+              <li>Priority support</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-primary" href="#contact">Choose Growth</a></div>
+          </div>
+          <div class="price">
+            <h3>Scale</h3>
+            <div class="value">Custom</div>
+            <ul>
+              <li>Interchange‑plus pricing</li>
+              <li>Dedicated success manager</li>
+              <li>SLA and compliance add‑ons</li>
+              <li>Custom reporting</li>
+            </ul>
+            <div style="margin-top:12px"><a class="btn btn-outline" href="#contact">Contact sales</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <h2>What merchants say</h2>
+        <p>Real results from teams who measure what matters.</p>
+        <div class="quotes">
+          <div class="quote">
+            “We shipped in a week and lifted conversion by double digits. The dashboard cut reconciliation time to minutes.”
+            <b>COO, Marketplace</b>
+          </div>
+          <div class="quote">
+            “Support tickets dropped as soon as we turned on self‑serve refunds. Our team finally sleeps.”
+            <b>Head of Support, SaaS</b>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="faq" class="section">
+      <div class="container">
+        <h2>Compliance and FAQ</h2>
+        <p>Built for trust: security, privacy, and regulatory readiness.</p>
+        <div class="faq">
+          <details>
+            <summary>Is Pago Uz PCI compliant?</summary>
+            <p>Yes—PCI DSS‑aligned architecture with tokenization and secure vaulting for sensitive card data.</p>
+          </details>
+          <details>
+            <summary>What’s your data approach?</summary>
+            <p>Privacy‑first design with regional data residency options and granular role‑based access control.</p>
+          </details>
+          <details>
+            <summary>Do you support subscriptions?</summary>
+            <p>Yes—native subscriptions with dunning, proration, and churn analytics baked into the dashboard.</p>
+          </details>
+          <details>
+            <summary>How fast is onboarding?</summary>
+            <p>Average go‑live is 4 days including KYC/KYB, integration, and test runs.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container cta">
+        <div>
+          <h3 style="margin:0">Ready to grow with Pago Uz?</h3>
+          <p class="tiny">Start free, then scale as you need. No long‑term contracts.</p>
+        </div>
+        <div style="display:flex; gap:10px">
+          <a class="btn btn-primary" href="#">Create account</a>
+          <a class="btn btn-outline" href="#">Talk to sales</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand">
+          <div class="logo" aria-hidden="true"></div>
+          <span>Pago Uz</span>
+        </div>
+        <p class="tiny">© 2025 Pago Uz. All rights reserved.</p>
+      </div>
+      <div>
+        <p class="tiny">Legal</p>
+        <a class="tiny" href="#">Privacy</a><br/>
+        <a class="tiny" href="#">Terms</a>
+      </div>
+      <div>
+        <p class="tiny">Contact</p>
+        <a class="tiny" href="#">support@pagouz.com</a><br/>
+        <a class="tiny" href="#">+34 000 000 000</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    const body = document.body;
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    const themeToggle = document.getElementById('themeToggle');
+    const themeToggleMobile = document.getElementById('themeToggleMobile');
+
+    function toggleTheme() {
+      body.classList.toggle('light');
+    }
+    function toggleMenu() {
+      const open = mobileMenu.style.display === 'block';
+      mobileMenu.style.display = open ? 'none' : 'block';
+      mobileMenu.setAttribute('aria-hidden', open ? 'true' : 'false');
+    }
+
+    menuBtn.addEventListener('click', toggleMenu);
+    themeToggle.addEventListener('click', toggleTheme);
+    themeToggleMobile.addEventListener('click', toggleTheme);
+
+    // Close mobile menu when clicking outside
+    document.addEventListener('click', (e) => {
+      if (!mobileMenu.contains(e.target) && e.target !== menuBtn) {
+        mobileMenu.style.display = 'none';
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+    });
+  </script>
+</body>
+</html>
